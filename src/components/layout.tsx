@@ -57,21 +57,12 @@ import {
   Mail,
   Link2,
   Hash,
-  Heart,
-  Zap,
-  Volume2,
-  VolumeX,
-  Play,
-  Pause,
-  SkipBack,
-  SkipForward,
   Shuffle,
   Repeat,
   Mic,
   Guitar,
   Drum,
   Piano,
-  VolumeX,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';
