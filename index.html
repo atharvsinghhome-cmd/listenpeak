@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LISTEN PEAK - Your Music Identity</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/minimal.min.css">
+  <style>
+    /*! Bugfix for display:none in html */
+    html,body{height:100%;overflow-x:hidden}
+    
+    :root {
+      --bg: #0a0a0f;
+      --bg-elevated: #12121a;
+      --card: #1a1a24;
+      --card-hover: #22222d;
+      --border: #2a2a3a;
+      --foreground: #e8e8ec;
+      --muted: #6b6b80;
+      --accent: #00d4aa;
+      --accent-glow: rgba(0, 212, 170, 0.3);
+      --radius: 20px;
+    }
+    
+    * {
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--foreground);
+      margin: 0;
+      min-height: 100vh;
+    }
+    
+    /* Background overlay */
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: -1;
+    }
+    
+    .bg-blur {
+      position: fixed;
+      inset: 0;
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      background: rgba(10, 10, 15, 0.25);
+      z-index: -1;
+    }
+    
+    /* Glass card */
+    .glass-card {
+      background: rgba(26, 26, 36, 0.8);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+    }
+    
+    /* Animations */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .fade-in-up {
+      animation: fadeInUp 0.5s ease-out forwards;
+    }
+    
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      padding: 10px 24px;
+      border-radius: 25px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    
+    .btn-accent {
+      background: var(--accent);
+      color: #0a0a0f;
+    }
+    
+    .btn-accent:hover {
+      background: #008888;
+      transform: translateY(-2px);
+    }
+    
+    .btn-secondary {
+      background: var(--card-hover);
+      color: var(--foreground);
+      border: 1px var(--border);
+    }
+    
+    .btn-secondary:hover {
+      background: var(--card);
+    }
+    
+    /* Text styles */
+    .h1 { font-size: 28px; font-weight: 700; margin: 0; }
+    .h2 { font-size: 20px; font-weight: 600; margin: 10px 0; }
+    .body-text { font-size: 15px; line-height: 1.6; color: var(--muted); }
+    .tag { color: var(--accent); font-weight: 500; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; }
+    
+    /* Feature items */
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 12px 0;
+    }
+    
+    .feature-item .icon {
+      width: 32px;
+      height: 32px;
+      background: var(--accent);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #0a0a0f;
+      font-size: 16px;
+    }
+    
+    /* Feature list */
+    .feature-list {
+      padding: 0;
+    }
+    
+    .feature-list li {
+      margin: 8px 0;
+      opacity: 0;
+      animation: fadeInUp 0.5s ease-out forwards;
+    }
+    
+    .feature-list li:nth-child(1) { animation-delay: 0.1s; }
+    .feature-list li:nth-child(2) { animation-delay: 0.2s; }
+    .feature-list li:nth-child(3) { animation-delay: 0.3s; }
+    .feature-list li:nth-child(4) { animation-delay: 0.4s; }
+    .feature-list li:nth-child(5) { animation-delay: 0.5s; }
+    
+    /* Section padding */
+    .section { padding: 40px 0; }
+  </style>
+</head>
+<body>
+  <!-- Background -->
+  <div class="bg-overlay"></div>
+  <div class="bg-blur"></div>
+  
+  <!-- Header/Nav -->
+  <header style={{
+    position: 'fixed',
+    top: 0,
+    left: 0,
+    right: 0,
+    padding: '20px 40px',
+    background: 'rgba(10, 10, 15, 0.8)',
+    borderBottom: '1px solid var(--border)',
+    zIndex: '100'
+  }}>
+    <div style={{maxWidth: '1200px', margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
+      <div style={{display: 'flex', alignItems: 'center', gap: '12px'}}>
+        <div style={{width: 48, height: 48, background: 'linear-gradient(135deg, var(--accent), var(--accent-glow))', borderRadius: '12', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+          <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M12 7c-2.8 0-5 2.2-5 5s2.2 5 5 5 5-2.2 5-5-2.2-5-5-5zm0 4c-1.7 0-3.08.87-3.68 2h7.32c-.6 1.13-2 2-3.68 2C15 15.87 13.2 15 12 15zM2 4.8C2 3.24 3.24 2 4.8 2h14.4c1.56 0 2.81. 3.52.8l7.18 7.18c.39.39.39 1.02 0 1.41l-7.18 7.18c-.88.88-2.05.89-2.93-.02L18.8 15H5.2l-.76 7.18c-.12.54-.38 1.02-.74 1.41L4.8 21.8C3.34 22.96 1.8 22.39 1.2 21.35l-1.19-1.18C1.63 19.09 2 16.68 2 14.8V4.8z"/></svg>
+        </div>
+        <h1 style={{color: 'var(--accent)', fontSize: '24px', fontWeight: '700', margin: '0', letterSpacing: '-0.5px'}}>
+          listen to what i'm listening to
+        </h1>
+      </div>
+      <nav style={{display: 'flex', gap: '24px', fontSize: '14px', color: 'var(--muted)'}}>
+        <a href="#now-playing" style={{color: 'var(--foreground)', textDecoration: 'none', transition: 'color 0.3s'}}:hover {color: 'var(--accent)'}">Now Playing</a>
+        <a href="#recent" style={{color: 'var(--foreground)', textDecoration: 'none', transition: 'color 0.3s'}}:hover {color: 'var(--accent)'}">Recently Played</a>
+        <a href="#about" style={{color: 'var(--foreground)', textDecoration: 'none', transition: 'color 0.3s'}}:hover {color: 'var(--accent)'}">About</a>
+        <a href="#admin" style={{color: 'var(--accent)', fontWeight: 'bold', textDecoration: 'none'}}>Admin</a>
+      </nav>
+    </div>
+    
+    <!-- Hero Section -->
+    <section class="section" style={{paddingTop: '80px'}}>
+      <div style={{maxWidth: '900px', margin: '0 auto'}}>
+        <div style={{textAlign: 'center', marginBottom: '40px'}}>
+          <h1 style={{color: 'var(--accent)', fontSize: '36px', fontWeight: '700', marginBottom: '16px'}}>
+            listen to what i'm listening to
+            <span style={{opacity: '0.8', fontSize: '14px', textTransform: 'uppercase', letterSpacing: '2px'}>&nbsp;·&nbsp;PLAYING NOW</span>
+          </h1>
+          <p style={{color: 'var(--muted)', fontSize: '16px', marginBottom: '30px', maxWidth: '600px', marginLeft: 'auto', marginRight: 'auto'}}>
+            Your personal music identity. See what you're listening to, discover new music, and connect your favorite platforms.
+          </p>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Now Playing Section -->
+    <section id="now-playing" class="section" style={{background: 'var(--bg-elevated)', marginTop: '-80px'}}>
+      <div style={{maxWidth: '900px', margin: '0 auto'}}>
+        <div style={{display: 'flex', alignItems: 'center', gap: '20px', marginBottom: '24px'}}>
+          <div style={{width: 80, height: 80, background: 'linear-gradient(135deg, var(--accent), var(--accent-glow))', borderRadius: '16', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+            <svg width="32" height="32" fill="currentColor" viewBox="0 0 24 24"><path d="M12 7c-2.8 0-5 2.2-5 5s2.2 5 5 5 5-2.2 5-5-2.2-5-5-5zm0 4c-1.7 0-3.08.87-3.68 2h7.32c-.6 1.13-2 2-3.68 2C15 15.87 13.2 15 12 15z"/></svg>
+          </div>
+          <div>
+            <div style={{fontSize: '18px', fontWeight: '600', marginBottom: '4px'}}>
+              Bohemian Rhapsody
+            </div>
+            <div style={{color: 'var(--muted)', fontSize: '14px', marginBottom: '4px'}}>
+              Queen
+            </div>
+            <div style={{color: 'var(--muted)', fontSize: '12px'}}>
+              from A Night at the Opera
+            </div>
+          </div>
+        </div>
+        <div style={{display: 'flex', gap: '12px', justifyContent: 'center'}}>
+          <button class="btn btn-accent" style={{padding: '10px 20px'}}>
+            OPEN FULL SONG
+          </button>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Recently Played Section -->
+    <section id="recent" class="section" style={{background: 'var(--bg)'}}>
+      <div style={{maxWidth: '900px', margin: '0 auto'}}>
+        <h2 style={{color: 'var(--accent)', fontSize: '20px', fontWeight: '600', marginBottom: '24px', textAlign: 'center'}}>
+          RECENTLY PLAYED
+        </h2>
+        <div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fit', gap: '16px', maxWidth: '900px', margin: '0 auto'}}>
+          <!-- Song item 1 -->
+          <div style={{background: 'var(--card)', borderRadius: '12', padding: '20px', transition: 'all 0.3s', border: '1px solid var(--border)'}}>
+            <div style={{width: 60, height: 60, background: 'linear-gradient(135deg, var(--accent), var(--accent-glow))', borderRadius: '10', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '12px'}}>
+              <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M12 7c-2.8 0-5 2.2-5 5s2.2 5 5 5 5-2.2 5-5-2.2-5-5-5zm0 4c-1.7 0-3.08.87-3.68 2h7.32c-.6 1.13-2 2-3.68 2C15 15.87 13.2 15 12 15z"/></svg>
+            </div>
+            <div>
+              <div style={{fontSize: '15px', fontWeight: '600', marginBottom: '4px'}}>
+                Sweet Child O' Mine
+              </div>
+              <div style={{color: 'var(--muted)', fontSize: '12px', marginBottom: '4px'}}>
+                Guns N' Roses
+              </div>
+              <div style={{color: 'var(--muted)', fontSize: '11px'}}>
+                from Appetite for Destruction
+              </div>
+            </div>
+          </div>
+          <!-- Song item 2 -->
+          <div style={{background: 'var-card', borderRadius: '12', padding: '20px', transition: 'all 0.3s', border: '1px solid var(--border)', marginTop: '12px'}}>
+            <div style={{width: 60, height: 60, background: 'linear-gradient(135deg, var(--accent), var(--accent-glow))', borderRadius: '10', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '12px'}}>
+              <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M12 7c-2.8 0-5 2.2-5 5s2.2 5 5 5 5-2.2 5-5-2.2-5-5-5zm0 4c-1.7 0-3.08.87-3.68 2h7.32c-.6 1.13-2 2-3.68 2C15 15.87 13.2 15 12 15z"/></svg>
+            </div>
+            <div style={{marginBottom: '8px'}}>
+              <div style={{fontSize: '15px', fontWeight: '600', marginBottom: '4px'}}>
+                Stairway to Heaven
+              </div>
+              <div style={{color: 'var(--muted)', fontSize: '12px', marginBottom: '4px'}}>
+                Led Zeppelin
+              </div>
+              <div style={{color: 'var(--muted)', fontSize: '11px'}}>
+                from Led Zeppelin IV
+              </div>
+            </div>
+          </div>
+          <!-- Song item 3 -->
+          <div style={{background: 'var(--card)', borderRadius: '12', padding: '20px', transition: 'all 0.3s', border: '1px solid var(--border)', marginTop: '12px'}}>
+            <div style={{width: 60, height: 60, background: 'linear-gradient(135deg, var(--accent), var(--accent-glow))', borderRadius: '10', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '12px'}}>
+              <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M12 7c-2.8 0-5 2.2-5 5s2.2 5 5 5 5-2.2 5-5-2.2-5-5-5zm0 4c-1.7 0-3.08.87-3.68 2h7.32c-.6 1.13-2 2-3.68 2C15 15.87 13.2 15 12 15z"/></svg>
+            </div>
+            <div style={{marginBottom: '8px'}}>
+              <div style={{fontSize: '15px', fontWeight: '600', marginBottom: '4px'}}>
+                Smells Like Teen Spirit
+              </div>
+              <div style={{color: 'var(--muted)', fontSize: '12px', marginBottom: '4px'}}>
+                Nirvana
+              </div>
+              <div style={{color: 'var(--muted)', fontSize: '11px'}}>
+                from Nevermind
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Features Section -->
+    <section class="section" style={{background: 'var(--bg-elevated)'}}>
+      <div style={{maxWidth: '900px', margin: '0 auto'}}>
+        <h2 style={{color: 'var(--accent)', fontSize: '20px', fontWeight: '600', marginBottom: '24px', textAlign: 'center'}}>
+          WHY YOU'LL LOVE LISTEN PEAK
+        </h2>
+        <div class="feature-list">
+          <li class="feature-item">
+            <div class="icon"><svg width="18" height="18" fill="var(--accent)" viewBox="0 0 24 24"><path d="M12 4l-1.41-1.42L15 6.6l-2.32 2.32L12 2l-4.96 4.96L7.64 15L12 17.35 16.36 12L12 4z"/></svg></div>
+            <div>
+              <div style={{fontWeight: '500', marginBottom: '4px'}}>
+                Personal Music Identity
+              </div>
+              <div style={{color: 'var(--muted)', fontSize: '13px'}}>
+                Your personal music identity on the web
+              </div>
+            </div>
+            </div>
+          </li>
+          <li class="feature-item">
+            <div class="icon"><svg width="18" height="18" fill="var(--accent)" viewBox="0 0 24 24"><path d="M12 4l-1.41-1.42L15 6.6l-2.32 2.32L12 2l-4.96 4.96L7.64 15L12 17.35 16.36 12L12 4z"/></svg></div>
+            <div>
+              <div style={{fontWeight: '500', marginBottom: '4px'}}>
+                Multi-Platform Support
+              </div>
+              <div style={{color: 'var(--muted)', fontSize: '13px'}}>
+                Connect Spotify, YouTube Music, and more
+              </div>
+            </div>
+            </div>
+          </li>
+          <li class="feature-item">
+            <div class="icon"><svg width="18" height="18" fill="var(--accent)" viewBox="0 0 24 24"><path d="M12 4l-1.41-1.42L15 6.6l-2.32 2.32L12 2l-4.96 4.96L7.64 15L12 17.35 16.36 12L12 4z"/></svg></div>
+            <div>
+              <div style={{fontWeight: '500', marginBottom: '4px'}}>
+              Private & Secure
+              </div>
+              <div style={{color: 'var(--muted)', fontSize: '13px'}}>
+                Your credentials never exposed
+              </div>
+            </div>
+            </div>
+          </li>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer style={{
+      position: 'fixed',
+      bottom: 0,
+      left: 0,
+      right: 0,
+      padding: '20px 40px',
+      background: 'rgba(10, 10, 15, 0.8)',
+      borderTop: '1px solid var(--border)',
+      zIndex: '100'
+    }}>
+      <div style={{maxWidth: '1200px', margin: '0 auto', textAlign: 'center', color: 'var(--muted)', fontSize: '13px'}}>
+        LISTEN PEAK &bull; Your personal music identity &bull; <a href="#" style={{color: 'var(--accent)', textDecoration: 'none'}}>Privacy Policy</a>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,3 +1,5 @@
+"use client";
+
 import { notFound, useEffect, useState } from "react";
 import Link from "next/link";
 import { LuMusic, LuHistory, LuStar, LuSearch, LuRefreshCw, LuDownload } from "react-icons/lu";
